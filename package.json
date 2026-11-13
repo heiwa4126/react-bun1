@@ -10,9 +10,10 @@
 		"build-cli": "bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
 		"start": "NODE_ENV=production bun src/index.ts",
 		"preview": "bun script/serve.ts",
-		"format": "oxfmt",
-		"lint": "oxlint",
-		"check": "oxfmt && oxlint --fix"
+		"format": "bun fmt",
+		"lint": "bun check --no-script",
+		"check": "bun fmt && bun check --no-script",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"dependencies": {
 		"react": "^19.3.1",
